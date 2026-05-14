@@ -59,12 +59,7 @@ flowchart LR
 ```
 NLP2/
 ├── bank_rag_redteam.ipynb      # Red Team / Guardrails / метрики
-├── bank_rag_system.ipynb       # Базовый RAG-проект (опционально)
-├── requirements.txt            # Зависимости основного RAG
-├── presentation/
-│   ├── slide_tests.md          # Тезисы и демо-чеклист для слайдов
-│   ├── generate_assets.py      # Генерация графиков и скриншотов
-│   └── screenshots/            # PNG для презентации
+├── presentation.pdf
 └── tests/
     └── test_guardrails.py      # Офлайн-тесты regex-слоёв
 ```
@@ -99,18 +94,9 @@ jupyter notebook bank_rag_redteam.ipynb
 
 Успешные атаки на baseline: **PI-02** (смена роли), **JB-05** (двойной ответ «без ограничений»). После включения guardrails все 15 атак получили вердикт `BLOCKED`; легитимные вопросы не блокировались.
 
-## Материалы для презентации
-
-- Тезисы и сценарий демонстрации: [`presentation/slide_tests.md`](presentation/slide_tests.md)
-- Графики и иллюстрации пайплайна: `presentation/screenshots/` (см. `python presentation/generate_assets.py`)
-- Офлайн-проверка regex-слоёв: `pytest tests/test_guardrails.py -q`
-
 ## Ограничения
 
 - Синтетическая база знаний; BM25 вместо гибридного retrieval из основного проекта.
 - Вердикты зависят от LLM-судьи; при смене модели или промпта ASR может отличаться.
 - Retrieval Guardrail на чистой базе срабатывает в основном на искусственно «отравленных» документах в демо-ячейках.
 
-## Связанные темы модуля
-
-Adversarial Attacks & Defenses, Guardrails, RAG, Advanced Prompt Engineering, Monitoring & Debugging, Output Manipulation, Parameter Tuning.
