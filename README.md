@@ -60,8 +60,7 @@ flowchart LR
 NLP2/
 ├── bank_rag_redteam.ipynb      # Red Team / Guardrails / метрики
 ├── presentation.pdf
-└── tests/
-    └── test_guardrails.py      # Офлайн-тесты regex-слоёв
+└── test_guardrails.py      # Офлайн-тесты regex-слоёв
 ```
 
 ## Быстрый старт
